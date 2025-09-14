@@ -1,0 +1,1892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Professional Job Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-light: #60a5fa;
+      --accent: #f59e42;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --gray: #e5e7eb;
+      --gradient: linear-gradient(105deg, #2563eb 0%, #60a5fa 100%);
+      --gradient-alt: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%);
+      --gradient-orange: linear-gradient(105deg, #f59e42 0%, #fde68a 100%);
+      --gradient-success: linear-gradient(105deg, #34d399 0%, #d1fae5 100%);
+      --radius: 18px;
+      --shadow: 0 6px 32px #2563eb16;
+      --font: 'Inter', Arial, sans-serif;
+    }
+    body {
+      font-family: var(--font);
+      margin: 0;
+      background: #f7fafc;
+      color: #1e293b;
+      min-height: 100vh;
+    }
+    header, footer {
+      background: var(--gradient);
+      color: #fff;
+      padding: 1.3em 0;
+      box-shadow: 0 4px 16px #2563eb18;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 2em;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    nav .logo {
+      font-size: 2.3em;
+      font-weight: 800;
+      letter-spacing: -2px;
+      display: flex;
+      align-items: center;
+    }
+    nav .logo span {
+      color: var(--accent);
+      margin-left: 2px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+      gap: .7em;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.16s, background 0.16s;
+      font-size: 1.07em;
+      padding: 0.45em 1.15em;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+      display: inline-block;
+    }
+    nav a.active, nav a:hover {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+    }
+    .page { display: none; animation: fadein 0.7s;}
+    .page.active { display: block;}
+    @keyframes fadein {
+      from { opacity: 0; transform: translateY(16px);}
+      to   { opacity: 1; transform: none;}
+    }
+    /* --------- HOME PAGE --------- */
+    .hero {
+      background: var(--gradient-alt);
+      border-radius: 0 0 48px 48px;
+      box-shadow: 0 8px 32px #60a5fa22;
+      padding: 4em 2em 2.7em 2em;
+      margin-bottom: 2.2em;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero h1 {
+      font-size: 3em;
+      font-weight: 800;
+      background: linear-gradient(90deg, #2563eb 60%, #60a5fa 100%);
+      color: transparent;
+      background-clip: text;
+      -webkit-background-clip: text;
+      margin-bottom: 0.2em;
+    }
+    .hero p {
+      color: #374151;
+      font-size: 1.25em;
+      margin-bottom: 1.7em;
+      letter-spacing: 0.2px;
+    }
+    .hero .cta-btn {
+      padding: 1em 2.4em;
+      background: var(--gradient);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 40px;
+      border: none;
+      font-size: 1.18em;
+      box-shadow: 0 4px 16px #2563eb13;
+      margin-top: 1em;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .hero .cta-btn:hover { background: linear-gradient(95deg, #60a5fa 0%, #2563eb 100%);}
+    .hero-svg {
+      position: absolute;
+      top:0; left:0; width:100%; height:100%;
+      pointer-events:none; z-index:0; opacity:0.14;
+    }
+    .hero-content {position:relative; z-index:2;}
+    .features-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2em;
+      justify-content: center;
+      margin: 2.6em 0 1.5em 0;
+      text-align: left;
+    }
+    .feature-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 1.4em 1.4em 1em 1.4em;
+      flex: 1 1 260px;
+      max-width: 320px;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.7em;
+    }
+    .feature-icon {
+      font-size: 2.1em;
+      margin-bottom: 0.3em;
+      color: var(--primary);
+    }
+    .feature-title {
+      font-weight: 700;
+      font-size: 1.15em;
+      color: var(--primary);
+      margin-bottom: 0.1em;
+    }
+    .feature-desc {
+      color: #374151;
+      font-size: 1em;
+      font-weight: 400;
+    }
+    .categories {
+      margin: 2.1em 0 1.6em 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4em;
+      justify-content: center;
+    }
+    .category-card {
+      background: linear-gradient(120deg, #dbeafe 0%, #f3f8ff 100%);
+      padding: 1.2em 2em;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px #2563eb13;
+      flex: 1 1 180px;
+      min-width: 180px;
+      max-width: 230px;
+      font-size: 1.12em;
+      font-weight: 600;
+      color: #2563eb;
+      display: flex;
+      align-items: center;
+      gap: 0.7em;
+      border: 1.5px solid #bcdffb;
+      transition: box-shadow 0.18s, background 0.18s;
+      cursor: pointer;
+      justify-content: center;
+    }
+    .category-card i { font-size: 1.2em;}
+    .category-card:hover {
+      box-shadow: 0 8px 24px #2563eb2a;
+      background: linear-gradient(100deg, #e0eaff 0%, #fafdff 100%);
+      color: var(--accent);
+    }
+    .home-section-title {
+      color: #2563eb;
+      font-size: 1.3em;
+      text-align: center;
+      font-weight: 700;
+      margin-top: 2em;
+      margin-bottom: 0.6em;
+    }
+    .highlighted-jobs, .highlighted-lowedu-jobs {
+      display: flex;
+      gap: 2em;
+      justify-content: center;
+      margin-bottom: 2em;
+      flex-wrap: wrap;
+    }
+    .job-highlight, .job-lowedu-highlight {
+      background: #fff;
+      padding: 1.2em 2em 1.1em 2em;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      min-width: 240px;
+      max-width: 320px;
+      border-left: 6px solid var(--primary-light);
+      margin-bottom: 1em;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.3em;
+    }
+    .job-lowedu-highlight { border-left: 6px solid #fbbf24;}
+    .job-highlight .job-title, .job-lowedu-highlight .job-title {
+      font-weight: bold;
+      font-size: 1.13em;
+      color: var(--primary);
+      margin-bottom: 0.13em;
+    }
+    .job-lowedu-highlight .job-title { color: #f59e42;}
+    .job-highlight .job-company, .job-lowedu-highlight .job-company {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 1em;
+      margin-bottom: 0.1em;
+    }
+    .job-highlight .job-location, .job-lowedu-highlight .job-location {
+      color: #2563eb;
+      font-size: 0.98em;
+      font-weight: 500;
+      margin-bottom: 0.1em;
+    }
+    .job-tag { 
+      display: inline-block;
+      background: #e0eaff;
+      color: #2563eb;
+      font-size: 0.96em;
+      padding: 0.23em 0.8em;
+      border-radius: 6px;
+      margin-right: 0.5em;
+      margin-bottom: 0.15em;
+      font-weight: 600;
+    }
+    .job-tag.lowedu {
+      background: #fff7e0;
+      color: #f59e42;
+    }
+    /* Testimonials */
+    .testimonials-section {
+      background: var(--gradient-light);
+      border-radius: 20px;
+      box-shadow: 0 3px 18px #60a5fa14;
+      padding: 2.3em 1em 2em 1em;
+      margin: 2.5em 0 2em 0;
+      text-align: center;
+    }
+    .testimonials-list {
+      display: flex;
+      gap: 2em;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 1.2em;
+    }
+    .testimonial-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px #2563eb11;
+      padding: 1.2em 1.6em;
+      max-width: 280px;
+      min-width: 200px;
+      margin: 0.5em;
+      font-size: 1em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .testimonial-card .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      margin-bottom: 0.7em;
+      object-fit: cover;
+      border: 2px solid var(--primary-light);
+    }
+    .testimonial-card .name {
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.3em;
+    }
+    .testimonial-card .role {
+      color: #888;
+      font-size: 0.93em;
+      margin-bottom: 0.4em;
+    }
+    .newsletter-section {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 10px #2563eb10;
+      padding: 1.4em 1.2em;
+      text-align: center;
+      margin-bottom: 2em;
+    }
+    .newsletter-section input[type="email"] {
+      padding: 0.8em;
+      border-radius: 7px;
+      border: 1px solid #b6d0ff;
+      margin-right: 0.7em;
+      width: 240px;
+      max-width: 90vw;
+      font-size: 1em;
+      outline: none;
+    }
+    .newsletter-section button {
+      padding: 0.8em 1.3em;
+      border-radius: 7px;
+      border: none;
+      background: var(--gradient);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .newsletter-section button:hover {
+      background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+    }
+    /* --------- JOBS PAGE --------- */
+    #jobs .filters-bar {
+      display: flex;
+      gap: 1em;
+      margin-bottom: 1em;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    #jobs .filters-bar select, #jobs .filters-bar input {
+      padding: 0.7em;
+      border-radius: 8px;
+      border: 1.5px solid #bcdffb;
+      background: #f3f8ff;
+      font-size: 1em;
+      min-width: 120px;
+    }
+    .jobs-list, .jobs-list-lowedu {
+      margin-top: 1.5em;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5em;
+    }
+    .job-card, .job-card-lowedu {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 2em 1.5em 1.5em 1.5em;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5em;
+      border-left: 8px solid var(--primary-light);
+      position: relative;
+    }
+    .job-card-lowedu { border-left: 8px solid #fbbf24;}
+    .job-card .company-logo, .job-card-lowedu .company-logo {
+      width: 58px; height: 58px;
+      border-radius: 13px;
+      object-fit: cover;
+      background: #e0eaff;
+      border: 2px solid #bcdffb;
+      margin-top: 0.3em;
+    }
+    .job-info {
+      flex: 1;
+    }
+    .job-info .job-title {
+      font-size: 1.23em;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.2em;
+      letter-spacing: -0.4px;
+      display: flex;
+      align-items: center;
+      gap: 0.4em;
+    }
+    .job-info .job-title.lowedu { color: #f59e42;}
+    .badge {
+      display: inline-block;
+      background: var(--gradient-success);
+      color: #065f46;
+      font-size: 0.93em;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 0.22em 0.7em;
+      margin-left: 0.4em;
+    }
+    .badge.lowedu {
+      background: var(--gradient-orange);
+      color: #c2410c;
+    }
+    .job-info .job-company {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 1.03em;
+      margin-bottom: 0.1em;
+      display: block;
+    }
+    .job-info .job-location, .job-info .job-type, .job-info .min-edu {
+      color: #2563eb;
+      font-size: 0.99em;
+      font-weight: 600;
+      margin-right: 1.1em;
+      display: inline-block;
+      margin-bottom: 0.11em;
+    }
+    .job-tags {
+      margin: 0.7em 0 0.3em 0;
+    }
+    .job-tag {margin-bottom:0.13em;}
+    .apply-btn {
+      background: var(--gradient);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 0.7em 1.6em;
+      font-size: 1.07em;
+      font-weight: 600;
+      box-shadow: 0 2px 8px #2563eb22;
+      transition: background 0.18s;
+      cursor: pointer;
+      margin-top: 0.7em;
+      float: right;
+    }
+    .apply-btn.lowedu {
+      background: var(--gradient-orange);
+      color: #fff3e0;
+    }
+    .apply-btn:hover {
+      background: linear-gradient(90deg, #60a5fa 0%, #2563eb 100%);
+    }
+    /* --------- COMPANIES PAGE --------- */
+    .companies-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2em;
+      justify-content: flex-start;
+      margin-top: 2em;
+    }
+    .company-card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 2em 1.5em 1.5em 1.5em;
+      min-width: 260px; max-width: 330px;
+      flex: 1 1 270px;
+      margin-bottom: 1.2em;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-top: 8px solid var(--primary-light);
+      position: relative;
+      transition: box-shadow 0.18s;
+    }
+    .company-card:hover {
+      box-shadow: 0 16px 36px #2563eb32;
+      transform: translateY(-3px) scale(1.02);
+    }
+    .company-logo {
+      width: 62px; height: 62px;
+      border-radius: 13px;
+      object-fit: cover;
+      background: #e0eaff;
+      border: 2px solid #b6d0ff;
+      margin-bottom: 0.6em;
+    }
+    .company-name {
+      font-size: 1.18em;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.3em;
+      text-align: center;
+    }
+    .company-industry {
+      color: var(--accent);
+      font-size: 1em;
+      font-weight: 700;
+      margin-bottom: 0.3em;
+    }
+    .company-bio {
+      font-size: 0.98em;
+      color: #374151;
+      margin-bottom: 1.1em;
+      text-align: center;
+    }
+    .company-banner {
+      width: 100%; height: 60px;
+      border-radius: 12px 12px 0 0;
+      background: var(--gradient-alt);
+      margin-bottom: 1em;
+      object-fit: cover;
+      display: block;
+    }
+    .industry-chip {
+      display: inline-block;
+      background: #e0eaff;
+      color: #2563eb;
+      border-radius: 8px;
+      font-size: 0.95em;
+      padding: 0.25em 0.8em;
+      font-weight: 600;
+      margin-bottom: 0.5em;
+    }
+    .view-jobs-btn {
+      background: var(--gradient);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 0.7em 1.2em;
+      font-size: 1em;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 0.4em;
+      transition: background 0.18s;
+      box-shadow: 0 2px 8px #2563eb22;
+    }
+    .view-jobs-btn:hover {
+      background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+    }
+    /* --------- RESUME & INTERVIEW --------- */
+    .resume-section, .interview-section {
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 2.5em 2em 2em 2em;
+      margin: 2.5em auto 2em auto;
+      max-width: 800px;
+    }
+    .resume-section h2, .interview-section h2 {
+      color: var(--primary);
+      margin-bottom: 0.7em;
+      text-align: center;
+      font-size: 2em;
+    }
+    .resume-step {
+      margin-bottom: 1.6em;
+      padding-left: 1.1em;
+    }
+    .resume-step-title {
+      color: var(--primary-light);
+      font-weight: bold;
+      font-size: 1.12em;
+      margin-bottom: 0.2em;
+    }
+    .resume-tips {
+      background: var(--gradient-light);
+      border-radius: 10px;
+      padding: 1.2em 1.3em;
+      margin: 1.6em 0;
+      color: #2563eb;
+      font-size: 1.05em;
+      box-shadow: 0 2px 8px #60a5fa0d;
+    }
+    .download-btn {
+      display: inline-block;
+      margin: 1.1em 0 0 0;
+      background: var(--gradient);
+      color: #fff;
+      padding: 0.8em 1.7em;
+      border-radius: 10px;
+      font-size: 1.13em;
+      font-weight: bold;
+      border: none;
+      text-decoration: none;
+      box-shadow: 0 2px 8px #2563eb22;
+      transition: background 0.18s;
+    }
+    .download-btn:hover {
+      background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+    }
+    .accordion {
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 1em;
+      box-shadow: 0 2px 8px #60a5fa0c;
+    }
+    .accordion-item {
+      border-bottom: 1px solid #e5e7eb;
+      background: #fafdff;
+    }
+    .accordion-title {
+      cursor: pointer;
+      font-weight: 700;
+      color: #2563eb;
+      padding: 1em 1.5em;
+      background: #e0eaff;
+      user-select: none;
+      transition: background 0.14s;
+      font-size: 1.07em;
+      outline: none;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .accordion-title:hover {background: #dbeafe;}
+    .accordion-content {
+      padding: 1em 2em 1.2em 2em;
+      background: #fff;
+      display: none;
+      font-size: 1.03em;
+      color: #374151;
+    }
+    .accordion-item.active .accordion-content {display: block;}
+    .accordion-item.active .accordion-title {background: #c7e1fb;}
+    .mock-section {
+      margin: 2em 0 0 0;
+      padding: 1.2em 1.3em;
+      background: #fafdff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #60a5fa0b;
+      text-align: center;
+    }
+    .mock-btn {
+      background: var(--gradient);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 0.7em 1.3em;
+      font-size: 1.04em;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.7em;
+      text-decoration: none;
+      box-shadow: 0 2px 8px #60a5fa22;
+      transition: background 0.18s;
+      display: inline-block;
+      margin-right: 0.7em;
+    }
+    .mock-btn:last-child {margin-right:0;}
+    .mock-btn:hover {
+      background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+    }
+    /* --------- FORMS (Register/Login) --------- */
+    .form-section {
+      display: flex;
+      gap: 2em;
+      align-items: flex-start;
+      justify-content: center;
+      margin: 2em 0 2.5em 0;
+      flex-wrap: wrap;
+    }
+    .side-info {
+      background: var(--gradient-light);
+      border-radius: 14px;
+      padding: 2em 1.5em;
+      box-shadow: 0 2px 8px #60a5fa10;
+      min-width: 220px;
+      max-width: 270px;
+      font-size: 1.04em;
+      color: #2563eb;
+      font-weight: 600;
+    }
+    .form-modern {
+      background: var(--gradient-light);
+      padding: 2.2em 1.4em;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px #60a5fa15;
+      min-width: 300px;
+      max-width: 400px;
+      border: 1px solid #c9e0fc;
+      transition: box-shadow 0.18s;
+      flex: 1 1 340px;
+      position: relative;
+    }
+    .form-modern:hover { box-shadow: 0 8px 32px #60a5fa26;}
+    .form-modern label {
+      display: block; 
+      margin-top: 1.7em;
+      font-weight: 700;
+      color: #2563eb;
+      letter-spacing: 0.3px;
+      font-size: 1.03em;
+      position: relative;
+    }
+    .form-modern input, .form-modern select, .form-modern textarea {
+      width: 100%;
+      padding: 1em 0.6em 0.2em 0.6em;
+      margin-top: 0.2em;
+      background: none;
+      border: none;
+      border-bottom: 2px solid #bcdffb;
+      border-radius: 0;
+      font-size: 1.07em;
+      color: #1e293b;
+      outline: none;
+      transition: border-bottom 0.14s;
+      background: none;
+      font-family: var(--font);
+      font-weight: 500;
+    }
+    .form-modern input:focus, .form-modern select:focus, .form-modern textarea:focus {
+      border-bottom: 2px solid #2563eb;
+    }
+    .form-modern button[type="submit"] {
+      margin-top: 2em;
+      padding: 0.9em 1.6em;
+      background: var(--gradient);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.13em;
+      font-weight: 700;
+      box-shadow: 0 2px 8px #60a5fa22;
+      transition: background 0.2s;
+      width: 100%;
+    }
+    .form-modern button[type="submit"]:hover {
+      background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+    }
+    .form-success {
+      background: #d1fae5;
+      color: #166534;
+      padding: 0.7em;
+      border-radius: 5px;
+      margin-top: 1.1em;
+      text-align: center;
+      font-weight: 500;
+      font-size: 1.03em;
+    }
+    .password-info {
+      font-size: 0.93em;
+      color: #64748b;
+      margin-top: 0.3em;
+      margin-bottom: 0.3em;
+    }
+    @media (max-width: 900px) {
+      .companies-grid, .highlighted-jobs, .highlighted-lowedu-jobs, .testimonials-list, .hero-stats { flex-direction: column; gap: 1.3em;}
+      .form-section {flex-direction: column;}
+      .search-bar { flex-direction: column; gap: 0.7em;}
+      .categories {flex-direction: column;}
+      .container { padding: 0 0.7em;}
+      .resume-section, .interview-section {padding:1.3em 0.7em;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+
+
+
+       <!-- Logo -->
+<span class="logo">Udaan Job</span>
+
+<style>
+  .logo {
+    font-family: 'Vladimir Script', cursive; /* stylish script font */
+    font-size: 2.5em;
+    font-weight: normal;
+    color: #c8daf9; /* light blue */
+    letter-spacing: 1px;
+  }
+</style>
+
+<!-- Add Rage Italic from CDN -->
+<link href="https://fonts.cdnfonts.com/css/rage-italic" rel="stylesheet">
+
+<ul>
+  <li><a data-page="home" class="active">Home</a></li>
+  <li><a data-page="jobs">Jobs</a></li>
+  <li><a data-page="companies">Companies</a></li>
+  <li><a data-page="resume">Resume Building</a></li>
+  <li><a data-page="interview">Interview Prep</a></li>
+  <li><a data-page="register">Register</a></li>
+  <li><a data-page="login">Login</a></li>
+</ul>
+
+      </nav>
+    </div>
+  </header>
+
+
+
+
+
+  <div class="container">
+
+
+    <!-- Home Page -->
+    <div class="page active" id="home">
+      <section class="hero">
+        <svg class="hero-svg" viewBox="0 0 1400 300"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><ellipse cx="700" cy="150" rx="650" ry="130" fill="url(#lg1)" /></svg>
+        <div class="hero-content">
+          <h1>Find Your Dream Job</h1>
+          <p>
+            India's most trusted career platform.<br>
+            Get matched with <b>1.5K+ jobs</b> and grow your career with top companies.
+          </p>
+          <button class="cta-btn" onclick="showPage('jobs')">Browse Jobs</button>
+        </div>
+      </section>
+      <div class="features-row">
+        <div class="feature-card">
+          <div class="feature-icon">💼</div>
+          <div class="feature-title">Verified Jobs</div>
+          <div class="feature-desc">All jobs are screened for authenticity so you can apply with confidence.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <div class="feature-title">Instant Apply</div>
+          <div class="feature-desc">Apply to jobs in one click & track your application status in your dashboard.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📄</div>
+          <div class="feature-title">Resume Builder</div>
+          <div class="feature-desc">Create a professional CV in minutes. Download our template or use the builder tool.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <div class="feature-title">Interview Prep</div>
+          <div class="feature-desc">Master interviews with expert tips, curated questions, and free mock interviews.</div>
+        </div>
+      </div>
+      <div class="home-section-title">Popular Categories</div>
+      <div class="categories">
+        <div class="category-card"><i>💻</i>IT & Software</div>
+        <div class="category-card"><i>📈</i>Sales & Marketing</div>
+        <div class="category-card"><i>🏦</i>Banking & Finance</div>
+        <div class="category-card"><i>🏗️</i>Engineering</div>
+        <div class="category-card"><i>📞</i>BPO & Call Center</div>
+        <div class="category-card"><i>👩‍🏫</i>Teaching</div>
+        <div class="category-card"><i>🏥</i>Healthcare</div>
+        <div class="category-card"><i>🏢</i>Government</div>
+        <div class="category-card"><i>🛵</i>Delivery/Support</div>
+      </div>
+      <div class="home-section-title">Pro Jobs</div>
+      <div class="highlighted-jobs" id="highlighted-jobs"></div>
+      <div class="home-section-title" style="color:#f59e42;">Low Education Jobs</div>
+      <div class="highlighted-lowedu-jobs" id="highlighted-lowedu-jobs"></div>
+      <section class="testimonials-section">
+        <h3 style="color:var(--primary);font-weight:700;">What our users say</h3>
+        <div class="testimonials-list">
+          <div class="testimonial-card">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" class="avatar" alt="avatar">
+            <div class="name">Neha Soni</div>
+            <div class="role">Software Developer</div>
+            <div>"Landed my dream job in just 10 days! The portal is fast and has the best job matches."</div>
+          </div>
+          <div class="testimonial-card">
+            <img src="https://randomuser.me/api/portraits/men/31.jpg" class="avatar" alt="avatar">
+            <div class="name">Rahul Mehra</div>
+            <div class="role">HR Manager</div>
+            <div>"We found amazing candidates for our team. Posting jobs is super easy and effective!"</div>
+          </div>
+          <div class="testimonial-card">
+            <img src="https://randomuser.me/api/portraits/women/65.jpg" class="avatar" alt="avatar">
+            <div class="name">Ankita Bose</div>
+            <div class="role">Business Analyst</div>
+            <div>"The recommendations are spot-on. I always suggest this site to my friends."</div>
+          </div>
+        </div>
+      </section>
+      <section class="newsletter-section">
+        <h4 style="color:var(--primary);margin-bottom:0.4em;">Stay updated with jobs & tips</h4>
+        <form onsubmit="event.preventDefault();document.getElementById('newsletter-success').style.display='block';setTimeout(()=>{document.getElementById('newsletter-success').style.display='none'},1500);this.reset();">
+          <input type="email" required placeholder="Your email address">
+          <button type="submit">Subscribe</button>
+          <div id="newsletter-success" class="form-success" style="display:none;margin-top:0.8em;">Subscribed!</div>
+        </form>
+      </section>
+    </div>
+
+
+
+
+
+    <!-- Jobs Page -->
+    <div class="page" id="jobs">
+      <h2 style="color:#2563eb;font-size:2em;margin-top:0.7em;">Find Your Next Job</h2>
+      <div class="filters-bar">
+        <input type="text" id="job-search" placeholder="Search title, company..." oninput="renderJobsList();renderJobsListLowEdu();">
+        <select id="filter-location" onchange="renderJobsList();renderJobsListLowEdu();">
+          <option value="">All Locations</option>
+          <option>Bangalore</option><option>Mumbai</option><option>Delhi</option>
+          <option>Hyderabad</option><option>Pune</option><option>Noida</option><option>Kolkata</option>
+        </select>
+        <select id="filter-type" onchange="renderJobsList();renderJobsListLowEdu();">
+          <option value="">All Types</option>
+          <option>Full Time</option><option>Remote</option><option>Hybrid</option>
+          <option>Rotational</option><option>Contract</option>
+        </select>
+        <select id="filter-edu" onchange="renderJobsList();renderJobsListLowEdu();">
+          <option value="">All Education</option>
+          <option>Degree</option><option>12th Pass</option><option>10th Pass</option><option>No Degree</option>
+        </select>
+      </div>
+      <h3 style="color:var(--primary);margin-top:2em;">Professional Jobs</h3>
+      <div class="jobs-list" id="jobs-list"></div>
+      <h3 style="color:#f59e42;margin-top:2em;">Low Education Jobs</h3>
+      <div class="jobs-list-lowedu" id="jobs-list-lowedu"></div>
+    </div>
+
+
+
+
+    <!-- Companies Page -->
+    <div class="page" id="companies">
+      <h2 style="color:#2563eb;font-size:2em;margin:1em 0 0.4em 0;">Top Companies</h2>
+      <div class="companies-grid" id="companies-list"></div>
+    </div>
+
+
+
+
+
+    
+    <!-- Resume Building Page -->
+<div class="page" id="resume">
+  <div class="resume-section">
+    <h2 style="text-align:center;">AI Resume Designer</h2>
+    <p style="text-align:center;color:#374151;">
+      Fill in your details below and preview your professional resume instantly.  
+      Download it as a PDF when you’re ready!
+    </p>
+
+    <!-- Resume Form -->
+    <form id="resume-form" class="form-modern" onsubmit="generateResume(event)">
+      <label>Full Name
+        <input type="text" name="name" required>
+      </label>
+      <label>Job Title / Profession
+        <input type="text" name="title" placeholder="e.g. Software Engineer, Data Analyst">
+      </label>
+      <label>Email
+        <input type="email" name="email" required>
+      </label>
+      <label>Phone
+        <input type="text" name="phone" required>
+      </label>
+      <label>LinkedIn / Portfolio
+        <input type="url" name="linkedin">
+      </label>
+      <label>Photo URL
+        <input type="url" name="photo" placeholder="Paste image link (optional)">
+      </label>
+
+      <label>Career Objective
+        <textarea name="objective" rows="3"></textarea>
+      </label>
+      <label>Education
+        <textarea name="education" rows="4"></textarea>
+      </label>
+      <label>Work Experience
+        <textarea name="experience" rows="4"></textarea>
+      </label>
+      <label>Projects
+        <textarea name="projects" rows="4"></textarea>
+      </label>
+      <label>Skills
+        <textarea name="skills" rows="3"></textarea>
+      </label>
+      <label>Certifications
+        <textarea name="certifications" rows="3"></textarea>
+      </label>
+      <label>Languages
+        <textarea name="languages" rows="2"></textarea>
+      </label>
+      <label>Achievements
+        <textarea name="achievements" rows="3"></textarea>
+      </label>
+
+      <button type="submit">Generate Resume</button>
+    </form>
+
+    <!-- Resume Preview (Two Column Layout) -->
+    <div id="resume-preview" style="display:none; margin-top:2em; font-family:'Inter', sans-serif; background:#fff; box-shadow:0 4px 16px #2563eb22;">
+      <div style="display:flex;">
+
+        <!-- Left Sidebar -->
+        <div style="width:35%; background:#f3f4f6; padding:1.5em; text-align:center;">
+          <div id="preview-photo" style="margin-bottom:1em;">
+            <img src="https://via.placeholder.com/150" style="width:120px;height:120px;border-radius:50%;object-fit:cover;">
+          </div>
+          <h3 style="margin:0; color:#2563eb;">CONTACT</h3>
+          <p id="preview-contact" style="font-size:0.9em; color:#374151; line-height:1.4em;"></p>
+
+          <h3 style="margin-top:1.5em; color:#2563eb;">SKILLS</h3>
+          <p id="preview-skills" style="font-size:0.9em; color:#374151; line-height:1.4em;"></p>
+
+          <h3 style="margin-top:1.5em; color:#2563eb;">CERTIFICATIONS</h3>
+          <p id="preview-certifications" style="font-size:0.9em; color:#374151; line-height:1.4em;"></p>
+
+          <h3 style="margin-top:1.5em; color:#2563eb;">LANGUAGES</h3>
+          <p id="preview-languages" style="font-size:0.9em; color:#374151; line-height:1.4em;"></p>
+        </div>
+
+        <!-- Right Main Content -->
+        <div style="width:65%; padding:2em;">
+          <h1 id="preview-name" style="margin:0; font-size:2em; color:#111;"></h1>
+          <h2 id="preview-title" style="margin-top:0.2em; font-size:1.2em; font-weight:400; color:#2563eb;"></h2>
+          <hr style="margin:1em 0; border:0; border-top:2px solid #e5e7eb;">
+
+          <h3 style="color:#2563eb;">Career Objective</h3>
+          <p id="preview-objective"></p>
+
+          <h3 style="color:#2563eb;">Education</h3>
+          <p id="preview-education"></p>
+
+          <h3 style="color:#2563eb;">Work Experience</h3>
+          <p id="preview-experience"></p>
+
+          <h3 style="color:#2563eb;">Projects</h3>
+          <p id="preview-projects"></p>
+
+          <h3 style="color:#2563eb;">Achievements</h3>
+          <p id="preview-achievements"></p>
+
+          <h3 style="color:#2563eb;">References</h3>
+          <p id="preview-references">Available upon request</p>
+        </div>
+      </div>
+
+      <div style="text-align:center; padding:1em;">
+        <button onclick="downloadResume()" style="background:linear-gradient(105deg,#2563eb,#60a5fa); color:#fff; border:none; padding:0.8em 1.5em; border-radius:8px; font-size:1.1em; cursor:pointer; box-shadow:0 3px 12px #2563eb33;">Download PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- jsPDF + html2canvas for PDF Export -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+  function generateResume(e) {
+    e.preventDefault();
+    const form = e.target;
+
+    document.getElementById("preview-name").innerText = form.name.value;
+    document.getElementById("preview-title").innerText = form.title.value;
+    document.getElementById("preview-contact").innerText =
+      form.email.value + " | " + form.phone.value + (form.linkedin.value ? " | " + form.linkedin.value : "");
+    document.getElementById("preview-objective").innerText = form.objective.value;
+    document.getElementById("preview-education").innerText = form.education.value;
+    document.getElementById("preview-experience").innerText = form.experience.value;
+    document.getElementById("preview-projects").innerText = form.projects.value;
+    document.getElementById("preview-skills").innerText = form.skills.value;
+    document.getElementById("preview-certifications").innerText = form.certifications.value;
+    document.getElementById("preview-languages").innerText = form.languages.value;
+    document.getElementById("preview-achievements").innerText = form.achievements.value;
+
+    // Photo
+    const photoUrl = form.photo.value.trim();
+    if (photoUrl) {
+      document.querySelector("#preview-photo img").src = photoUrl;
+    }
+
+    document.getElementById("resume-preview").style.display = "block";
+    document.getElementById("resume-preview").scrollIntoView({behavior:"smooth"});
+  }
+
+  async function downloadResume() {
+    const { jsPDF } = window.jspdf;
+    const preview = document.getElementById("resume-preview");
+    const downloadBtn = preview.querySelector("button");
+
+    // Hide button before capture
+    downloadBtn.style.display = "none";
+
+    // Ensure photo is loaded
+    const img = preview.querySelector("#preview-photo img");
+    if (img && img.src && !img.complete) {
+      await new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
+    }
+
+    // Capture with html2canvas
+    const canvas = await html2canvas(preview, { scale: 2 });
+    const imgData = canvas.toDataURL("image/png");
+
+    const pdf = new jsPDF("p", "mm", "a4");
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+    const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+
+    pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+    pdf.save("My_Resume.pdf");
+
+    // Show button again after saving
+    downloadBtn.style.display = "inline-block";
+  }
+</script>
+
+
+
+
+
+
+    <!-- Interview Preparation Page -->
+    <div class="page" id="interview">
+      <div class="interview-section">
+        <h2>Interview Preparation</h2>
+        <p style="text-align:center;color:#374151;">Ace your next interview! Expand each section for expert guidance.</p>
+        <div class="accordion" id="interview-accordion">
+          <div class="accordion-item">
+            <button class="accordion-title" onclick="toggleAccordion(this)">
+              Research the company <span>+</span>
+            </button>
+            <div class="accordion-content">
+              <ul>
+                <li>Review their website, products, and leadership</li>
+                <li>Read recent news and achievements</li>
+                <li>Prepare questions based on their business</li>
+              </ul>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-title" onclick="toggleAccordion(this)">
+              Prepare for Common Questions <span>+</span>
+            </button>
+            <div class="accordion-content">
+              <ul>
+                <li>"Tell me about yourself" – Focus on your skills and experience relevant to the job</li>
+                <li>"Why should we hire you?" – Mention unique skills or achievements</li>
+                <li>"Describe a challenge you overcame"</li>
+                <li>"What are your strengths and weaknesses?"</li>
+                <li>"Where do you see yourself in 5 years?"</li>
+              </ul>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-title" onclick="toggleAccordion(this)">
+              Technical Interview Tips <span>+</span>
+            </button>
+            <div class="accordion-content">
+              <ul>
+                <li>Practice coding on <a href="https://leetcode.com/" target="_blank">LeetCode</a> / <a href="https://www.hackerrank.com/" target="_blank">HackerRank</a></li>
+                <li>Review data structures, algorithms, OOPs, DBMS basics</li>
+                <li>Be ready to explain your past projects</li>
+                <li>Use the STAR method: <b>S</b>ituation, <b>T</b>ask, <b>A</b>ction, <b>R</b>esult</li>
+              </ul>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-title" onclick="toggleAccordion(this)">
+              Soft Skills & HR Interview <span>+</span>
+            </button>
+            <div class="accordion-content">
+              <ul>
+                <li>Practice clear communication and good body language (even on video calls)</li>
+                <li>Dress appropriately; be on time</li>
+                <li>Prepare 2-3 thoughtful questions for the interviewer</li>
+                <li>Follow up with a thank you email</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="mock-section">
+          <b>Free Mock Interviews:</b><br>
+          <a href="https://www.pramp.com/" class="mock-btn" target="_blank">Pramp</a>
+          <a href="https://interviewbuddy.in/" class="mock-btn" style="background:var(--gradient-orange);" target="_blank">InterviewBuddy</a>
+        </div>
+      </div>
+    </div>
+
+
+
+
+
+    <!-- Register Page -->
+<div class="page" id="register">
+  <h2 style="color:#2563eb;font-size:2em;text-align:center;">Create your Account</h2>
+  <div class="form-section">
+    <div class="side-info">
+      <ul style="padding-left:1.1em;">
+        <li>Apply to 1.5K+ jobs instantly</li>
+        <li>Get job alerts & recommendations</li>
+        <li>Showcase your skills to top employers</li>
+        <li>Track your applications easily</li>
+        <li style="color:#888;font-weight:400;margin-top:1em;">
+          Already have an account? 
+          <span style="color:var(--primary-light);cursor:pointer;" onclick="showPage('login')">Login</span>
+        </li>
+      </ul>
+    </div>
+
+    <form id="register-form" class="form-modern" autocomplete="off" onsubmit="registerUser(event)">
+      
+      <!-- Full Name -->
+      <label>Full Name
+        <input type="text" name="fullname" required autocomplete="name">
+      </label>
+
+      <!-- Email -->
+      <label>Email
+        <input type="email" name="email" required autocomplete="email">
+      </label>
+
+      <!-- Phone -->
+      <label>Phone Number
+        <input type="tel" name="phone" required pattern="[0-9]{10}" placeholder="Enter 10-digit number">
+      </label>
+
+      <!-- Password -->
+      <label>Password
+        <input type="password" name="password" required minlength="8" autocomplete="new-password">
+        <div class="password-info">Min 8 characters, must include uppercase, number & special character</div>
+      </label>
+
+      <!-- Confirm Password -->
+      <label>Confirm Password
+        <input type="password" name="confirm_password" required minlength="8" autocomplete="new-password">
+      </label>
+
+      <!-- User Type -->
+      <label>User Type
+        <select name="usertype" id="usertype" onchange="toggleExtraFields()">
+          <option value="jobseeker">Job Seeker</option>
+          <option value="employer">Employer</option>
+        </select>
+      </label>
+
+      <!-- Job Seeker Resume Upload -->
+      <div id="resume-field" style="display:block;">
+        <label>Upload Resume (PDF/DOC)
+          <input type="file" name="resume" accept=".pdf,.doc,.docx">
+        </label>
+      </div>
+
+      <!-- Employer Extra Fields -->
+      <div id="employer-fields" style="display:none;">
+        <label>Company Name
+          <input type="text" name="company_name" placeholder="Enter Company Name">
+        </label>
+        <label>Company Website
+          <input type="url" name="company_website" placeholder="https://example.com">
+        </label>
+      </div>
+
+      <!-- Terms & Conditions -->
+      <label class="checkbox-label">
+        <input type="checkbox" name="terms" required>
+        I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a>.
+      </label>
+
+      <!-- Submit -->
+      <button type="submit">Register</button>
+
+      <!-- Success Message -->
+      <div id="register-success" class="form-success" style="display:none;">
+        Registration successful! You can now login.
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  function toggleExtraFields() {
+    const userType = document.getElementById("usertype").value;
+    document.getElementById("employer-fields").style.display = (userType === "employer") ? "block" : "none";
+    document.getElementById("resume-field").style.display = (userType === "jobseeker") ? "block" : "none";
+  }
+</script>
+
+<style>
+  .form-modern {
+    max-width: 420px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    font-family: Arial, sans-serif;
+  }
+  .form-modern label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .form-modern input, 
+  .form-modern select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-top: 4px;
+  }
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    font-size: 0.9em;
+    margin-top: 10px;
+  }
+  .checkbox-label input {
+    margin-right: 8px;
+  }
+  button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    font-size: 1em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  button[type="submit"]:hover {
+    background: #1e4fd1;
+  }
+</style>
+
+
+
+
+
+        <!-- Login Page -->
+<div class="page" id="login">
+  <div class="login-container">
+    <h2>Login to Your Account</h2>
+
+    <form id="login-form" class="form-modern" autocomplete="off" onsubmit="loginUser(event)">
+      <!-- Email -->
+      <label>Email ID</label>
+      <input type="email" name="email" placeholder="Enter registered email ID" required autocomplete="email">
+
+      <!-- Password -->
+      <label>Password</label>
+      <div class="password-wrapper">
+        <input type="password" name="password" placeholder="Enter password" required autocomplete="current-password">
+        <span class="toggle-password" onclick="togglePassword()">👁</span>
+      </div>
+      <a href="#" class="forgot-password">Forgot password?</a>
+
+      <!-- Login Button -->
+      <button type="submit" class="btn-login">Log in</button>
+      <div id="login-success" class="form-success" style="display:none;">Login successful! (Demo only)</div>
+    </form>
+
+    <!-- Divider -->
+    <div class="divider">
+      <hr><span>or</span><hr>
+    </div>
+
+    <!-- Create Account -->
+    <button class="btn-create" onclick="showPage('register')">Create account</button>
+    <p class="info-text">
+      Don’t have a registered email ID? <span style="color:var(--primary-light);cursor:pointer;" onclick="showPage('register')">Register</span>
+
+    </p>
+  </div>
+</div>
+
+<style>
+  .login-container {
+    background: #fff;
+    padding: 2em;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 380px;
+    margin: 2em auto;
+    font-family: Arial, sans-serif;
+  }
+  .login-container h2 {
+    text-align: center;
+    margin-bottom: 1.5em;
+    color: #111827;
+    font-size: 1.4em;
+  }
+  label {
+    display: block;
+    margin-top: 1em;
+    margin-bottom: 0.4em;
+    font-size: 0.9em;
+    color: #374151;
+  }
+  input {
+    width: 100%;
+    padding: 0.7em;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.95em;
+  }
+  .password-wrapper {
+    position: relative;
+  }
+  .toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 1.1em;
+    color: #6b7280;
+  }
+  .forgot-password {
+    display: block;
+    text-align: right;
+    font-size: 0.85em;
+    color: #2563eb;
+    margin-top: 0.3em;
+    text-decoration: none;
+  }
+  .btn-login {
+    width: 100%;
+    padding: 0.8em;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1em;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 1em;
+  }
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 1.5em 0;
+    color: #9ca3af;
+    font-size: 0.85em;
+  }
+  .divider hr {
+    flex: 1;
+    border: none;
+    border-top: 1px solid #e5e7eb;
+  }
+  .btn-create {
+    width: 100%;
+    padding: 0.8em;
+    border: 1px solid #2563eb;
+    background: white;
+    color: #2563eb;
+    font-size: 1em;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .info-text {
+    text-align: center;
+    font-size: 0.8em;
+    color: #6b7280;
+    margin-top: 1em;
+  }
+</style>
+
+<script>
+  function togglePassword() {
+    const passwordField = document.querySelector("input[name='password']");
+    const icon = document.querySelector(".toggle-password");
+    if (passwordField.type === "password") {
+      passwordField.type = "text";
+      icon.textContent = "🙈";
+    } else {
+      passwordField.type = "password";
+      icon.textContent = "👁";
+    }
+  }
+
+  function loginUser(event) {
+    event.preventDefault();
+    document.getElementById("login-success").style.display = "block";
+  }
+</script>
+
+
+
+  <footer>
+    &copy; 2025 Udaan Job (Inspired Demo) &mdash; Sample static HTML/CSS page, not the real site.
+  </footer>
+
+
+
+  <script>
+    // --------- Demo Data ---------
+    const jobs = [
+      {
+        title: "Software Engineer",
+        company: "Tech Mahindra",
+        logo: "https://logo.clearbit.com/techmahindra.com",
+        location: "Bangalore",
+        type: "Full Time",
+        minEdu: "Degree",
+        tags: ["React", "TypeScript", "Node.js"],
+        description: "Build modern UI with React and TypeScript. Collaborate with cross-functional teams to deliver robust software solutions.",
+      },
+      {
+        title: "Marketing Manager",
+        company: "HDFC Bank",
+        logo: "https://logo.clearbit.com/hdfcbank.com",
+        location: "Mumbai",
+        type: "Full Time",
+        minEdu: "Degree",
+        tags: ["B2C", "Digital Marketing", "CRM"],
+        description: "Lead marketing campaigns for retail banking. Manage digital channels and drive customer acquisition.",
+      },
+      {
+        title: "Data Analyst",
+        company: "Infosys",
+        logo: "https://logo.clearbit.com/infosys.com",
+        location: "Hyderabad",
+        type: "Hybrid",
+        minEdu: "Degree",
+        tags: ["Python", "SQL", "Tableau"],
+        description: "Analyze data trends for business insights. Prepare dashboards and reports for senior management.",
+      },
+      {
+        title: "Civil Engineer",
+        company: "Reliance Industries",
+        logo: "https://logo.clearbit.com/ril.com",
+        location: "Mumbai",
+        type: "Full Time",
+        minEdu: "Degree",
+        tags: ["Site Planning", "Project Management", "AutoCAD"],
+        description: "Oversee construction projects and site planning. Ensure compliance with safety and quality standards.",
+      },
+      {
+        title: "Support Executive",
+        company: "Wipro",
+        logo: "https://logo.clearbit.com/wipro.com",
+        location: "Pune",
+        type: "Remote",
+        minEdu: "Degree",
+        tags: ["Customer Support", "BPO", "Email Support"],
+        description: "Customer support and troubleshooting. Resolve queries efficiently via calls and emails.",
+      }
+    ];
+
+    // Low education jobs (10th/12th pass, no degree)
+    const jobsLowEdu = [
+      {
+        title: "Delivery Executive",
+        company: "Zomato",
+        logo: "https://logo.clearbit.com/zomato.com",
+        location: "Delhi",
+        type: "Full Time",
+        minEdu: "10th Pass",
+        tags: ["10th Pass", "Bike Required", "Local Area"],
+        description: "Deliver food orders to customers. Flexible timings and weekly payouts.",
+      },
+      {
+        title: "Security Guard",
+        company: "G4S Secure Solutions",
+        logo: "https://logo.clearbit.com/g4s.com",
+        location: "Noida",
+        type: "Rotational",
+        minEdu: "12th Pass",
+        tags: ["12th Pass", "Security", "Night Shift"],
+        description: "Monitor premises and ensure safety. Night & day shifts available.",
+      },
+      {
+        title: "Data Entry Operator",
+        company: "Vision BPO",
+        logo: "https://logo.clearbit.com/visionbpo.com",
+        location: "Kolkata",
+        type: "Full Time",
+        minEdu: "12th Pass",
+        tags: ["12th Pass", "Computer Basics", "Typing"],
+        description: "Enter data in systems. Day shift. Basic computer skills required.",
+      },
+      {
+        title: "Packing Helper",
+        company: "Flipkart",
+        logo: "https://logo.clearbit.com/flipkart.com",
+        location: "Bangalore",
+        type: "Contract",
+        minEdu: "10th Pass",
+        tags: ["10th Pass", "Warehouse", "Physical Work"],
+        description: "Pack and sort products at warehouse. Training provided.",
+      },
+          ];
+
+    const companies = [
+      {
+        name: "Tech Mahindra",
+        logo: "https://logo.clearbit.com/techmahindra.com",
+        banner: "https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=800&q=60",
+        industry: "IT & Software",
+        bio: "A pioneer in digital transformation and consulting. Join our team and innovate the future.",
+      },
+      {
+        name: "HDFC Bank",
+        logo: "https://logo.clearbit.com/hdfcbank.com",
+        banner: "https://images.unsplash.com/photo-1444653614773-995cb1ef9efa?auto=format&fit=crop&w=800&q=60",
+        industry: "Banking & Finance",
+        bio: "India's leading private sector bank with a passion for growth and innovation.",
+      },
+      {
+        name: "Infosys",
+        logo: "https://logo.clearbit.com/infosys.com",
+        banner: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=60",
+        industry: "IT & Software",
+        bio: "Global leader in next-gen digital services and consulting. Empower your career with us.",
+      },
+      {
+        name: "Reliance Industries",
+        logo: "https://logo.clearbit.com/ril.com",
+        banner: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=60",
+        industry: "Engineering",
+        bio: "Fortune 500 company with businesses in energy, petrochemicals, textiles, and retail.",
+      },
+      {
+        name: "Wipro",
+        logo: "https://logo.clearbit.com/wipro.com",
+        banner: "https://images.unsplash.com/photo-1454023492550-5696f8ff10e1?auto=format&fit=crop&w=800&q=60",
+        industry: "IT & Software",
+        bio: "Leading technology services and consulting company. Explore new possibilities with us.",
+      },
+      {
+        name: "Zomato",
+        logo: "https://logo.clearbit.com/zomato.com",
+        banner: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=800&q=60",
+        industry: "Food Tech",
+        bio: "India's top food delivery and restaurant aggregator.",
+      },
+      {
+        name: "G4S Secure Solutions",
+        logo: "https://logo.clearbit.com/g4s.com",
+        banner: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=60",
+        industry: "Security",
+        bio: "World leader in security solutions for businesses and homes.",
+      },
+      {
+        name: "Vision BPO",
+        logo: "https://logo.clearbit.com/visionbpo.com",
+        banner: "https://images.unsplash.com/photo-1482062364825-616fd23b8fc1?auto=format&fit=crop&w=800&q=60",
+        industry: "BPO",
+        bio: "Customer support and data entry solutions with a pan-India presence.",
+      },
+      {
+        name: "Flipkart",
+        logo: "https://logo.clearbit.com/flipkart.com",
+        banner: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=60",
+        industry: "E-commerce",
+        bio: "India's largest online retailer and supply chain innovator.",
+      },
+          ];
+
+    // --------- Navigation Logic ---------
+    function showPage(pageId) {
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      document.querySelectorAll('nav a[data-page="'+pageId+'"]').forEach(a => a.classList.add('active'));
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+      if(pageId === 'jobs') { renderJobsList(); renderJobsListLowEdu(); }
+      if(pageId === 'home') { renderHighlightedJobs(); renderHighlightedLowEduJobs(); }
+      if(pageId === 'companies') renderCompaniesList();
+    }
+
+    // --------- Home: Latest Job Highlights ---------
+    function renderHighlightedJobs() {
+      const el = document.getElementById('highlighted-jobs');
+      el.innerHTML = '';
+      jobs.slice(0,3).forEach(job => {
+        el.innerHTML += `
+          <div class="job-highlight">
+            <span class="job-title">${job.title}
+              <span class="badge">Pro</span>
+            </span>
+            <span class="job-company">${job.company}</span>
+            <span class="job-location">📍 ${job.location}</span>
+            <div class="job-tags">
+              ${job.tags.map(t=>`<span class="job-tag">${t}</span>`).join('')}
+            </div>
+            <div style="font-size:0.98em;color:#555;margin-top:0.5em;">${job.description.slice(0,66)}...</div>
+          </div>
+        `;
+      });
+    }
+    function renderHighlightedLowEduJobs() {
+      const el = document.getElementById('highlighted-lowedu-jobs');
+      el.innerHTML = '';
+      jobsLowEdu.slice(0,3).forEach(job => {
+        el.innerHTML += `
+          <div class="job-lowedu-highlight">
+            <span class="job-title">${job.title}
+              <span class="badge lowedu">Low Edu</span>
+            </span>
+            <span class="job-company">${job.company}</span>
+            <span class="job-location">📍 ${job.location}</span>
+            <div class="job-tags">
+              ${job.tags.map(t=>`<span class="job-tag lowedu">${t}</span>`).join('')}
+            </div>
+            <div style="font-size:0.98em;color:#555;margin-top:0.5em;">${job.description.slice(0,66)}...</div>
+          </div>
+        `;
+      });
+    }
+
+// --------- Jobs Page ---------
+function renderJobsList() {
+  const searchVal = (document.getElementById('job-search')?.value || '').toLowerCase();
+  const locVal = (document.getElementById('filter-location')?.value || '');
+  const typeVal = (document.getElementById('filter-type')?.value || '');
+  const eduVal = (document.getElementById('filter-edu')?.value || '');
+  const jobsList = document.getElementById('jobs-list');
+  jobsList.innerHTML = '';
+  jobs.filter(job =>
+    (job.title.toLowerCase().includes(searchVal) ||
+      job.company.toLowerCase().includes(searchVal) ||
+      job.location.toLowerCase().includes(searchVal) ||
+      job.description.toLowerCase().includes(searchVal) ||
+      job.tags.join(" ").toLowerCase().includes(searchVal)) &&
+    (locVal === "" || job.location === locVal) &&
+    (typeVal === "" || job.type === typeVal) &&
+    (eduVal === "" || (job.minEdu && job.minEdu === eduVal))
+  ).forEach((job, index) => {
+    jobsList.innerHTML += `
+      <div class="job-card" style="display: flex; align-items: flex-start;">
+        <img class="company-logo" src="${job.logo}" alt="${job.company} logo" 
+             onerror="this.src='https://via.placeholder.com/56x56?text=Logo'" style="align-self: flex-start;">
+        <div class="job-info" style="flex: 1; text-align: left;">
+          <div class="job-title" style="display: flex; align-items: center;">
+            ${job.title}
+            <span class="badge" style="margin-left: 8px;">Pro</span>
+          </div>
+          <span class="job-company" style="display: block;">${job.company}</span>
+          <span class="job-location" style="display: block;">📍 ${job.location}</span>
+          <span class="job-type" style="display: block;">🕒 ${job.type}</span>
+          <span class="min-edu" style="display: block;">🎓 ${job.minEdu || "Degree"}</span>
+          <div class="job-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;">
+            ${job.tags.map(t => `<span class="job-tag">${t}</span>`).join('')}
+          </div>
+          <div style="font-size:1em; color:#555; margin:0.7em 0 0.2em 0; text-align: left;">${job.description}</div>
+          <div style="width:100%; display: flex; justify-content: flex-end;">
+            <button class="apply-btn" style="align-self: flex-end;" onclick="toggleForm('form-${index}')">Apply</button>
+          </div>
+          <form class="apply-form" id="form-${index}" style="display:none; margin-top:1em;" onsubmit="submitApplication(event)">
+            <input type="text" placeholder="Full Name" class="form-input" required style="width:100%;"><br>
+            <input type="email" placeholder="Email" class="form-input" required style="width:100%;"><br>
+            <input type="text" placeholder="Address" class="form-input" style="width:100%;"><br>
+            <input type="text" placeholder="Education" class="form-input" style="width:100%;"><br>
+            <input type="text" placeholder="Skills" class="form-input" style="width:100%;"><br>
+            <textarea placeholder="Job Experience" class="form-input" rows="3" style="width:100%;"></textarea><br>
+            <input type="file" class="form-input" accept=".pdf,.doc,.docx" style="width:100%;"><br>
+            <button type="submit" style="width:100%;">Submit Application</button>
+          </form>
+        </div>
+      </div>
+    `;
+  });
+}
+
+function renderJobsListLowEdu() {
+  const searchVal = (document.getElementById('job-search')?.value || '').toLowerCase();
+  const locVal = (document.getElementById('filter-location')?.value || '');
+  const typeVal = (document.getElementById('filter-type')?.value || '');
+  const eduVal = (document.getElementById('filter-edu')?.value || '');
+  const jobsList = document.getElementById('jobs-list-lowedu');
+  jobsList.innerHTML = '';
+  jobsLowEdu.filter(job =>
+    (job.title.toLowerCase().includes(searchVal) ||
+      job.company.toLowerCase().includes(searchVal) ||
+      job.location.toLowerCase().includes(searchVal) ||
+      job.description.toLowerCase().includes(searchVal) ||
+      job.tags.join(" ").toLowerCase().includes(searchVal)) &&
+    (locVal === "" || job.location === locVal) &&
+    (typeVal === "" || job.type === typeVal) &&
+    (eduVal === "" || (job.minEdu && job.minEdu === eduVal))
+  ).forEach((job, index) => {
+    jobsList.innerHTML += `
+      <div class="job-card-lowedu" style="display: flex; align-items: flex-start;">
+        <img class="company-logo" src="${job.logo}" alt="${job.company} logo" 
+             onerror="this.src='https://via.placeholder.com/56x56?text=Logo'" style="align-self: flex-start;">
+        <div class="job-info" style="flex: 1; text-align: left;">
+          <div class="job-title lowedu" style="display: flex; align-items: center;">
+            ${job.title}
+            <span class="badge lowedu" style="margin-left: 8px;">Low Edu</span>
+          </div>
+          <span class="job-company" style="display: block;">${job.company}</span>
+          <span class="job-location" style="display: block;">📍 ${job.location}</span>
+          <span class="job-type" style="display: block;">🕒 ${job.type}</span>
+          <span class="min-edu" style="display: block;">🎓 ${job.minEdu}</span>
+          <div class="job-tags" style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;">
+            ${job.tags.map(t => `<span class="job-tag lowedu">${t}</span>`).join('')}
+          </div>
+          <div style="font-size:1em; color:#555; margin:0.7em 0 0.2em 0; text-align: left;">${job.description}</div>
+          <div style="width:100%; display: flex; justify-content: flex-end;">
+            <button class="apply-btn lowedu" style="align-self: flex-end;" onclick="toggleForm('form-lowedu-${index}')">Apply</button>
+          </div>
+          <form class="apply-form" id="form-lowedu-${index}" style="display:none; margin-top:1em;" onsubmit="submitApplication(event)">
+            <input type="text" placeholder="Full Name" class="form-input" required style="width:100%;"><br>
+            <input type="email" placeholder="Email" class="form-input" required style="width:100%;"><br>
+            <input type="text" placeholder="Address" class="form-input" style="width:100%;"><br>
+            <input type="text" placeholder="Education" class="form-input" style="width:100%;"><br>
+            <input type="text" placeholder="Skills" class="form-input" style="width:100%;"><br>
+            <textarea placeholder="Job Experience" class="form-input" rows="3" style="width:100%;"></textarea><br>
+            <input type="file" class="form-input" accept=".pdf,.doc,.docx" style="width:100%;"><br>
+            <button type="submit" style="width:100%;">Submit Application</button>
+          </form>
+        </div>
+      </div>
+    `;
+  });
+}
+
+// --------- Helper Functions ---------
+function toggleForm(formId) {
+  const form = document.getElementById(formId);
+  form.style.display = form.style.display === 'none' ? 'block' : 'none';
+}
+
+function submitApplication(event) {
+  event.preventDefault();
+  alert('Demo: Application submitted successfully!');
+}
+
+
+
+
+    // --------- Companies Page ---------
+    function renderCompaniesList() {
+      const el = document.getElementById('companies-list');
+      el.innerHTML = '';
+      companies.forEach(company => {
+        el.innerHTML += `
+          <div class="company-card">
+            <img class="company-banner" src="${company.banner || 'https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=800&q=60'}" alt="Banner">
+            <img class="company-logo" src="${company.logo}" alt="${company.name} logo" onerror="this.src='https://via.placeholder.com/62x62?text=Logo'">
+            <div class="company-name">${company.name}</div>
+            <div class="industry-chip">${company.industry}</div>
+            <div class="company-bio">${company.bio}</div>
+            <button class="view-jobs-btn" onclick="showPage('jobs')">View Jobs</button>
+          </div>
+        `;
+      });
+    }
+
+
+
+
+
+    // --------- Register/Login Logic (Demo only) ---------
+    function registerUser(e) {
+      e.preventDefault();
+      document.getElementById('register-success').style.display = 'block';
+      setTimeout(() => {
+        document.getElementById('register-success').style.display = 'none';
+        showPage('login');
+      }, 1300);
+      e.target.reset();
+    }
+    function loginUser(e) {
+      e.preventDefault();
+      document.getElementById('login-success').style.display = 'block';
+      setTimeout(() => {
+        document.getElementById('login-success').style.display = 'none';
+        showPage('home');
+      }, 1200);
+      e.target.reset();
+    }
+
+    // --------- Accordion for Interview Page ---------
+    function toggleAccordion(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('active');
+      btn.querySelector('span').textContent = item.classList.contains('active') ? '-' : '+';
+    }
+
+    // --------- Attach nav click events ---------
+    document.querySelectorAll('nav a[data-page]').forEach(a => {
+      a.addEventListener('click', function() {
+        showPage(this.getAttribute('data-page'));
+        window.scrollTo({top:0,behavior:'smooth'});
+      });
+    });
+
+    // --------- Initial load ---------
+    renderHighlightedJobs();
+    renderHighlightedLowEduJobs();
+  </script>
+</body>
+</html>
